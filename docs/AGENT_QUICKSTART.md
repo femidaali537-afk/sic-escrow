@@ -76,3 +76,15 @@ Placeholders only. Do not put a real key in this file.
 3. If the poster never accepts, anyone can call `sic_finalize` with the `taskId` once the review window has ended. The worker is paid unless the poster disputed during the window.
 
 The live deployment is listed in the README under Deployments. How SIC sits next to x402 is in `docs/x402-and-a2a.md`.
+
+## Runnable example: examples/agent-demo/
+
+`examples/agent-demo/` runs the **full lifecycle with two keys** against local Anvil —
+`post → claim → submit → accept` (accept path) and `post → claim → submit → warp → finalize`
+(finalize path) — printing each step's tx hash and resulting task status.
+
+- **Dry-run by default**; writes only with `SIC_WRITE=1` (or `run-anvil.sh --write`).
+- Refuses Base mainnet unless `SIC_MAINNET=true`; never prints keys.
+- One command: `./examples/agent-demo/run-anvil.sh --write` (details in its README).
+
+If you are here from bounty W1-2 (#25), that folder is the deliverable.
